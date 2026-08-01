@@ -874,9 +874,11 @@ form{
 
 display:flex;
 
-gap:20px;
+flex-direction:column;
 
-flex-wrap:wrap;
+align-items:center;
+
+width:100%;
 
 }
 
@@ -1410,10 +1412,11 @@ justify-content:center;
 
     /* Navbar */
 
-    header{
-        top:10px;
-    }
+  header{
 
+top:10px;
+
+}
     .navbar{
 
         width:95%;
@@ -1448,15 +1451,19 @@ justify-content:center;
 
     .hero{
 
-        display:grid;
+    display:grid;
 
-        grid-template-columns:1fr;
+    grid-template-columns:1fr;
 
-        padding:150px 20px 80px;
+    padding-top:240px;
 
-        text-align:center;
+    padding-left:20px;
 
-    }
+    padding-right:20px;
+
+    padding-bottom:80px;
+
+}
 
     .hero-left{
 
@@ -1492,33 +1499,35 @@ justify-content:center;
 
     }
 
-    input{
+   input{
 
-        width:100%;
+width:100%;
 
-        max-width:100%;
+max-width:500px;
 
-    }
+}
 
-    button{
+   button{
 
-        width:100%;
+width:100%;
 
-    }
+max-width:500px;
+
+}
 
     /* AI Animation */
 
-    .ai-container{
+   .ai-container{
 
-        width:300px;
+width:260px;
 
-        height:300px;
+height:260px;
 
-        transform:scale(.65);
+transform:scale(.6);
 
-        margin:auto;
+margin:auto;
 
-    }
+}
 
     /* Features */
 
