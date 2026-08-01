@@ -832,11 +832,19 @@ gap:50px;
 
 .hero-left h1{
 
-font-size:64px;
+font-size:clamp(38px,7vw,64px);
 
 line-height:1.2;
 
 margin-bottom:25px;
+
+}
+
+img{
+
+max-width:100%;
+
+height:auto;
 
 }
 
@@ -874,7 +882,9 @@ flex-wrap:wrap;
 
 input{
 
-width:500px;
+width:100%;
+
+max-width:500px;
 
 padding:18px 25px;
 
@@ -935,7 +945,7 @@ align-items:center;
 AI CONTAINER
 =========================*/
 
-.hero-right{
+/* .hero-right{
 
 display:flex;
 
@@ -943,18 +953,18 @@ justify-content:center;
 
 align-items:center;
 
-}
+} */
 
 .ai-container{
 
 position:relative;
 
-width:520px;
+width:min(520px,100%);
 
 height:520px;
 
 }
-.core{
+/* .core{
 
 position:absolute;
 
@@ -1000,7 +1010,7 @@ pulse 2s infinite;
 
 z-index:5;
 
-}
+} */
 
 @keyframes pulse{
 
@@ -1203,7 +1213,7 @@ z-index:5;
 
 }
 
-@keyframes pulse{
+/* @keyframes pulse{
 
 50%{
 
@@ -1213,9 +1223,9 @@ box-shadow:0 0 70px #7c3aed;
 
 }
 
-}
+} */
 
-.orbit{
+/* .orbit{
 
 position:absolute;
 
@@ -1229,7 +1239,7 @@ border:1px solid rgba(255,255,255,.15);
 
 border-radius:50%;
 
-}
+} */
 
 .orbit1{
 
@@ -1388,19 +1398,31 @@ justify-content:center;
    Responsive Design
 ========================== */
 
-@media screen and (max-width: 768px){
+@media screen and (max-width:768px){
+
+    html{
+        overflow-x:hidden;
+    }
 
     body{
         overflow-x:hidden;
     }
 
+    /* Navbar */
+
+    header{
+        top:10px;
+    }
+
     .navbar{
+
+        width:95%;
 
         flex-direction:column;
 
-        gap:20px;
+        padding:18px;
 
-        padding:20px;
+        gap:18px;
 
     }
 
@@ -1410,38 +1432,55 @@ justify-content:center;
 
         justify-content:center;
 
-        gap:15px;
+        gap:18px;
 
     }
+
+    .github-btn{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+    /* Hero */
 
     .hero{
 
-        flex-direction:column;
+        display:grid;
+
+        grid-template-columns:1fr;
+
+        padding:150px 20px 80px;
 
         text-align:center;
 
-        padding:40px 20px;
+    }
+
+    .hero-left{
+
+        order:1;
 
     }
 
-    .hero-left,
     .hero-right{
 
-        width:100%;
+        order:2;
+
+        margin-top:60px;
 
     }
 
     .hero-left h1{
 
-        font-size:42px;
-
-        line-height:1.2;
+        font-size:38px;
 
     }
 
     .hero-left p{
 
-        font-size:18px;
+        font-size:16px;
 
     }
 
@@ -1449,29 +1488,39 @@ justify-content:center;
 
         flex-direction:column;
 
-        gap:15px;
+        align-items:center;
 
     }
 
-    form input{
+    input{
+
+        width:100%;
+
+        max-width:100%;
+
+    }
+
+    button{
 
         width:100%;
 
     }
 
-    form button{
-
-        width:100%;
-
-    }
+    /* AI Animation */
 
     .ai-container{
 
-        transform:scale(.8);
+        width:300px;
 
-        margin-top:40px;
+        height:300px;
+
+        transform:scale(.65);
+
+        margin:auto;
 
     }
+
+    /* Features */
 
     .cards{
 
@@ -1479,9 +1528,13 @@ justify-content:center;
 
     }
 
+    /* Demo */
+
     .steps{
 
         flex-direction:column;
+
+        align-items:center;
 
     }
 
@@ -1491,15 +1544,25 @@ justify-content:center;
 
     }
 
+    /* Footer */
+
     .footer-links{
 
         display:flex;
 
-        flex-wrap:wrap;
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .footer-social{
+
+        display:flex;
 
         justify-content:center;
 
-        gap:20px;
+        flex-wrap:wrap;
 
     }
 
