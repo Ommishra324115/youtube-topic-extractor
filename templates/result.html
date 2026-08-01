@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Playlist Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Poppins,sans-serif;
+        }
+
+        body{
+
+            background:#0f172a;
+
+            color:white;
+
+            padding:40px;
+
+        }
+
+        .container{
+
+            max-width:1200px;
+
+            margin:auto;
+
+        }
+
+        .card{
+
+            background:#1e293b;
+
+            border-radius:15px;
+
+            padding:25px;
+
+            margin-bottom:25px;
+
+            box-shadow:0 8px 20px rgba(0,0,0,.35);
+
+        }
+
+        h1{
+
+            color:#38bdf8;
+
+            margin-bottom:10px;
+
+        }
+
+        h2{
+
+            color:#60a5fa;
+
+            margin-bottom:15px;
+
+        }
+
+        h3{
+
+            color:#34d399;
+
+            margin-bottom:10px;
+
+        }
+
+        p{
+
+            line-height:1.8;
+
+        }
+
+        img{
+
+            width:320px;
+
+            border-radius:12px;
+
+            margin-top:20px;
+
+        }
+
+        .stats{
+
+            display:flex;
+
+            gap:20px;
+
+            margin-top:25px;
+
+            flex-wrap:wrap;
+
+        }
+
+        .stat{
+
+            flex:1;
+
+            min-width:200px;
+
+            background:#334155;
+
+            padding:20px;
+
+            border-radius:12px;
+
+            text-align:center;
+
+        }
+
+        .stat h3{
+
+            color:#38bdf8;
+
+            margin-bottom:10px;
+
+        }
+
+        ul,ol{
+
+            padding-left:25px;
+
+        }
+
+        li{
+
+            margin:8px 0;
+
+        }
+
+        .topic{
+
+            background:#334155;
+
+            padding:15px;
+
+            margin-top:15px;
+
+            border-radius:10px;
+
+        }
+
+        a{
+
+            color:#60a5fa;
+
+            text-decoration:none;
+
+        }
+
+        a:hover{
+
+            color:#38bdf8;
+
+        }
+
+        .video-list{
+
+            max-height:450px;
+
+            overflow-y:auto;
+
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:10px;
+
+            margin-bottom:20px;
+
+            font-size:16px;
+
+        }
+
+        .download-btn{
+
+            background:#2563eb;
+
+            color:white;
+
+            border:none;
+
+            padding:14px 30px;
+
+            border-radius:10px;
+
+            font-size:16px;
+
+            cursor:pointer;
+
+            margin-top:20px;
+
+        }
+
+        .download-btn:hover{
+
+            background:#1d4ed8;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>{{ playlist.title }}</h1>
+
+        <p><strong>Creator:</strong> {{ playlist.uploader }}</p>
+
+        {% if playlist.thumbnail %}
+
+            <img src="{{ playlist.thumbnail }}">
+
+        {% endif %}
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <h3>📺 Videos</h3>
+
+                <p>{{ playlist.video_count }}</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3>⭐ Difficulty</h3>
+
+                <p>{{ playlist.ai.difficulty }}</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3>⏱ Duration</h3>
+
+                <p>{{ playlist.ai.estimated_duration }}</p>
+
+            </div>
+
+        </div>
+
+        <a href="/download_pdf">
+
+            <button class="download-btn">
+
+                📄 Download PDF Report
+
+            </button>
+
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📖 AI Summary</h2>
+
+        <p>{{ playlist.ai.summary }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📚 Prerequisites</h2>
+
+        <ul>
+
+        {% for item in playlist.ai.prerequisites %}
+
+            <li>{{ item }}</li>
+
+        {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🛣 Learning Roadmap</h2>
+
+        <ol>
+
+        {% for step in playlist.ai.roadmap %}
+
+            <li>{{ step }}</li>
+
+        {% endfor %}
+
+        </ol>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📚 AI Topics</h2>
+
+        {% for category, items in playlist.ai.topics.items() %}
+
+            <div class="topic">
+
+                <h3>{{ category }}</h3>
+
+                <ul>
+
+                {% for item in items %}
+
+                    <li>
+
+                        <a href="/notes?topic={{ item }}">
+
+                            {{ item }}
+
+                        </a>
+
+                    </li>
+
+                {% endfor %}
+
+                </ul>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+   <div class="card">
+
+    <h2>📺 Video List</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search Videos...">
+
+    <div class="video-list">
+
+        <div id="videoList">
+
+            {% for video in playlist.videos %}
+
+            <div class="video-item">
+
+                <span class="video-number">
+
+                    {{ "%02d"|format(loop.index) }}
+
+                </span>
+
+                <span class="video-title">
+
+                    {{ video.title }}
+
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const search = document.getElementById("search");
+
+search.addEventListener("keyup", function(){
+
+    let value = search.value.toLowerCase();
+
+    let videos = document.querySelectorAll("#videoList li");
+
+    videos.forEach(video => {
+
+        if(video.innerText.toLowerCase().includes(value))
+
+            video.style.display="list-item";
+
+        else
+
+            video.style.display="none";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
