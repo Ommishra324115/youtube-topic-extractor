@@ -172,31 +172,7 @@ http://127.0.0.1:5000
 
 ---
 
-# 📸 Screenshots
 
-### Home Page
-
-_Add screenshot here_
-
----
-
-### AI Dashboard
-
-_Add screenshot here_
-
----
-
-### AI Notes
-
-_Add screenshot here_
-
----
-
-### PDF Report
-
-_Add screenshot here_
-
----
 
 # 📌 Future Improvements
 
@@ -234,6 +210,3 @@ B.Tech CSE Student
 
 Madan Mohan Malaviya University of Technology (MMMUT)
 
-GitHub: https://github.com/YOUR_USERNAME
-
-LinkedIn: https://linkedin.com/in/YOUR_LINKEDIN
