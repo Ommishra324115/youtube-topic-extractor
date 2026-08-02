@@ -46,11 +46,12 @@
 <nav class="navbar">
 
     <div class="logo">
-
         <i class="fa-brands fa-youtube"></i>
-
         <span>PlaylistAI</span>
+    </div>
 
+    <div class="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
     </div>
 
     <ul class="nav-links">
@@ -63,15 +64,13 @@
 
         <li><a href="#faq">FAQ</a></li>
 
+        <li>
+            <a href="https://github.com/YOUR_USERNAME" target="_blank">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+        </li>
+
     </ul>
-
-    <button class="github-btn">
-
-        <i class="fa-brands fa-github"></i>
-
-        GitHub
-
-    </button>
 
 </nav>
 
@@ -378,6 +377,19 @@ confirmButtonColor:"#2563eb"
 </script>
 
 {% endif %}
+<script>
+
+const menuToggle = document.querySelector(".menu-toggle");
+
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click",()=>{
+
+    navLinks.classList.toggle("active");
+
+});
+
+</script>
 </body>
 
 </html>
