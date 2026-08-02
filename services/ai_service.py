@@ -121,15 +121,19 @@ Rules:
             "topics": {},
             "raw_response": text
         }
-
     except Exception as e:
 
+        print("\n========== GEMINI ERROR ==========")
+        print(type(e).__name__)
+        print(str(e))
+        print("==================================\n")
+
         return {
-            "summary": "",
+             "summary": "",
             "difficulty": "Unknown",
             "estimated_duration": "",
-            "prerequisites": [],
-            "roadmap": [],
+             "prerequisites": [],
+             "roadmap": [],
             "topics": {},
             "error": str(e)
-        }
+    }

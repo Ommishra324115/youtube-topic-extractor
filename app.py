@@ -46,13 +46,17 @@ def home():
             playlist = get_playlist_info(playlist_url)
 
             # Extract titles
-            titles = []
+            titles = [video["title"] for video in playlist["videos"]]
 
-            for video in playlist["videos"]:
-                titles.append(video["title"])
-
-            # AI Analysis
+            # Get AI data for titles
             ai_data = extract_topics(titles)
+
+            # Handle AI service errors
+            if isinstance(ai_data, dict) and "error" in ai_data:
+                return render_template(
+                    "index.html",
+                    error="AI service is temporarily unavailable because the API quota has been reached. Please try again later."
+                )
 
             playlist["ai"] = ai_data
 
